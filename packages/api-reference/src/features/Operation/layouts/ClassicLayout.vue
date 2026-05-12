@@ -46,6 +46,7 @@ import { getXKeysFromObject } from '@/features/specification-extension'
 import SpecificationExtension from '@/features/specification-extension/SpecificationExtension.vue'
 import { TestRequestButton } from '@/features/test-request-button'
 import { XBadges } from '@/features/x-badges'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 const {
   clientOptions,
@@ -100,6 +101,7 @@ const requestBodyCompositionSelectionKey = computed(() =>
 provide(REQUEST_BODY_COMPOSITION_INDEX_SYMBOL, requestBodyCompositionSelection)
 
 const { copyToClipboard } = useClipboard()
+const { t } = useApiReferenceI18n()
 </script>
 <template>
   <SectionAccordion
@@ -186,7 +188,7 @@ const { copyToClipboard } = useClipboard()
       <ScalarIconButton
         class="endpoint-copy p-0.5"
         :icon="ScalarIconCopy"
-        label="Copy endpoint URL"
+        :label="t('operation.copyEndpointUrl')"
         size="xs"
         variant="ghost"
         @click.stop="copyToClipboard(path)" />
@@ -196,7 +198,7 @@ const { copyToClipboard } = useClipboard()
       #description>
       <ScalarMarkdown
         :anchorPrefix="id"
-        aria-label="Operation Description"
+        :aria-label="t('operation.operationDescription')"
         role="group"
         transformType="heading"
         :value="operation.description"

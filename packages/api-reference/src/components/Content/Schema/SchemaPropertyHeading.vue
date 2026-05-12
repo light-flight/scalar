@@ -13,6 +13,7 @@ import { computed, toRef } from 'vue'
 import { Badge } from '@/components/Badge'
 import LinkButton from '@/components/Content/Schema/LinkButton.vue'
 import ScreenReader from '@/components/ScreenReader.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import { getSchemaType } from './helpers/get-schema-type'
 import { getModelNameFromSchema } from './helpers/schema-name'
@@ -45,6 +46,7 @@ const props = withDefaults(
 
 // Convert to reactive refs for composables
 const valueRef = toRef(props, 'value')
+const { t } = useApiReferenceI18n()
 
 const constValue = computed(() => {
   if (!valueRef.value) {
@@ -100,7 +102,7 @@ const validationProperties = computed(() => {
     if (schema.uniqueItems) {
       properties.push({
         key: 'unique-items',
-        value: 'unique!',
+        value: t('schema.unique'),
       })
     }
   }
@@ -267,14 +269,14 @@ const exampleValue = computed(() => {
     <div
       v-if="props.isDiscriminator"
       class="property-discriminator">
-      Discriminator
+      {{ t('schema.discriminator') }}
     </div>
     <template v-if="props.value">
       <!-- Type information -->
       <SchemaPropertyDetail
         v-if="shouldShowType"
         truncate>
-        <ScreenReader>Type: </ScreenReader>{{ displayType
+        <ScreenReader>{{ t('schema.type') }} </ScreenReader>{{ displayType
         }}<template v-if="modelLink">
           ·
           <LinkButton
@@ -296,9 +298,11 @@ const exampleValue = computed(() => {
         :key="property.key"
         :code="property.code"
         :truncate="property.truncate">
-        <ScreenReader v-if="property.key === 'format'">Format:</ScreenReader>
+        <ScreenReader v-if="property.key === 'format'">
+          {{ t('schema.format') }}
+        </ScreenReader>
         <ScreenReader v-else-if="property.key === 'pattern'">
-          Pattern:
+          {{ t('schema.pattern') }}
         </ScreenReader>
         <template
           v-if="property.prefix"
@@ -309,7 +313,9 @@ const exampleValue = computed(() => {
       </SchemaPropertyDetail>
 
       <!-- Enum indicator -->
-      <SchemaPropertyDetail v-if="props.enum">enum</SchemaPropertyDetail>
+      <SchemaPropertyDetail v-if="props.enum">
+        {{ t('schema.enum') }}
+      </SchemaPropertyDetail>
     </template>
     <div
       v-if="props.additional"
@@ -317,42 +323,42 @@ const exampleValue = computed(() => {
       <template v-if="props.value?.['x-additionalPropertiesName']">
         {{ props.value['x-additionalPropertiesName'] }}
       </template>
-      <template v-else>additional properties</template>
+      <template v-else>{{ t('schema.additionalProperties') }}</template>
     </div>
     <div
       v-if="props.value?.deprecated"
       class="property-deprecated">
-      <Badge>deprecated</Badge>
+      <Badge>{{ t('schema.deprecated') }}</Badge>
     </div>
     <!-- Don't use `isDefined` here, we want to show `const` when the value is `null` -->
     <div
       v-if="constValue !== undefined"
       class="property-const">
       <SchemaPropertyDetail truncate>
-        <template #prefix>const: </template>
+        <template #prefix>{{ t('schema.const') }} </template>
         <RenderString :value="constValue" />
       </SchemaPropertyDetail>
     </div>
     <template v-else>
       <!-- Shows only when a composition is used (so props.value?.type is undefined) -->
       <SchemaPropertyDetail v-if="(props.value as any)?.nullable === true">
-        nullable
+        {{ t('schema.nullable') }}
       </SchemaPropertyDetail>
     </template>
     <div
       v-if="props.value?.writeOnly"
       class="property-write-only">
-      write-only
+      {{ t('schema.writeOnly') }}
     </div>
     <div
       v-else-if="props.value?.readOnly"
       class="property-read-only">
-      read-only
+      {{ t('schema.readOnly') }}
     </div>
     <div
       v-if="props.required"
       class="property-required">
-      required
+      {{ t('schema.required') }}
     </div>
     <SchemaPropertyDefault :value="props.value?.default" />
     <SchemaPropertyExamples

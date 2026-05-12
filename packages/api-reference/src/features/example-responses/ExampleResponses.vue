@@ -19,6 +19,7 @@ import { computed, ref, toValue, useId, watch } from 'vue'
 
 import ScreenReader from '@/components/ScreenReader.vue'
 import ExampleSchema from '@/features/example-responses/ExampleSchema.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import ExampleResponse from './ExampleResponse.vue'
 import ExampleResponseTab from './ExampleResponseTab.vue'
@@ -119,11 +120,12 @@ const changeTab = (index: number) => {
 }
 
 const showSchema = ref(false)
+const { t } = useApiReferenceI18n()
 </script>
 <template>
   <ScalarCard
     v-if="statusCodesWithContent.length"
-    aria-label="Example Responses"
+    :aria-label="t('response.exampleResponses')"
     class="response-card"
     role="region">
     <ExampleResponseTabList @change="changeTab">
@@ -131,7 +133,7 @@ const showSchema = ref(false)
         v-for="statusCode in statusCodesWithContent"
         :key="statusCode"
         :aria-controls="id">
-        <ScreenReader>Status:</ScreenReader>
+        <ScreenReader>{{ t('response.status') }}</ScreenReader>
         {{ statusCode }}
       </ExampleResponseTab>
 
@@ -148,7 +150,7 @@ const showSchema = ref(false)
         <label
           v-if="currentResponseContent?.schema"
           class="scalar-card-checkbox">
-          Show Schema
+          {{ t('response.showSchema') }}
           <input
             v-model="showSchema"
             :aria-controls="id"

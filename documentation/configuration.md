@@ -247,6 +247,59 @@ Scalar.createApiReference('#app', {
 })
 ```
 
+## UI Translation
+
+Use `i18n` to override API reference UI text, such as buttons, labels, headings, placeholders, and screen reader labels. This translates Scalar’s UI chrome only. OpenAPI content from your document, such as operation summaries, schema names, descriptions, and examples, is not translated.
+
+```js
+Scalar.createApiReference('#app', {
+  url: '/openapi.json',
+  i18n: {
+    search: {
+      label: 'Поиск',
+      open: 'Открыть поиск',
+    },
+    operation: {
+      testRequest: 'Отправить запрос',
+      responses: 'Ответы',
+    },
+    showMore: {
+      button: 'Показать ещё',
+    },
+  },
+})
+```
+
+In Vue, pass a reactive configuration object to switch languages:
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { ApiReference } from '@scalar/api-reference'
+
+const locale = ref<'en' | 'ru'>('ru')
+
+const russian = {
+  search: {
+    label: 'Поиск',
+    open: 'Открыть поиск',
+  },
+  operation: {
+    testRequest: 'Отправить запрос',
+  },
+}
+
+const configuration = computed(() => ({
+  url: '/openapi.json',
+  i18n: locale.value === 'ru' ? russian : undefined,
+}))
+</script>
+
+<template>
+  <ApiReference :configuration="configuration" />
+</template>
+```
+
 ## Configuration Options
 
 ### Properties

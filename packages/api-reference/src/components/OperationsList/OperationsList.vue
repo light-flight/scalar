@@ -9,6 +9,7 @@ import type { TraversedTag } from '@scalar/workspace-store/schemas/navigation'
 import { computed } from 'vue'
 
 import ScreenReader from '@/components/ScreenReader.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import OperationsListItem from './OperationsListItem.vue'
 
@@ -16,6 +17,7 @@ const { tag } = defineProps<{
   tag: TraversedTag
   eventBus: WorkspaceEventBus | null
 }>()
+const { t } = useApiReferenceI18n()
 
 const operationsAndWebhooks = computed(() => {
   return (
@@ -31,11 +33,13 @@ const operationsAndWebhooks = computed(() => {
     <ScalarCard class="endpoints-card">
       <ScalarCardHeader muted>
         <ScreenReader>{{ tag.title }}</ScreenReader>
-        {{ tag.isWebhooks ? 'Webhooks' : 'Operations' }}
+        {{
+          tag.isWebhooks ? t('navigation.webhooks') : t('navigation.operations')
+        }}
       </ScalarCardHeader>
       <ScalarCardSection class="custom-scroll max-h-[60vh]">
         <ul
-          :aria-label="`${tag.title} endpoints`"
+          :aria-label="t('tag.endpoints', { title: tag.title })"
           class="endpoints">
           <OperationsListItem
             v-for="operationOrWebhook in operationsAndWebhooks"

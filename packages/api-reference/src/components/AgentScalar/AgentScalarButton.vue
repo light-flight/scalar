@@ -2,8 +2,10 @@
 import { ScalarIconSparkle } from '@scalar/icons'
 
 import { useAgentContext } from '@/hooks/use-agent'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 const agentContext = useAgentContext()
+const { t } = useApiReferenceI18n()
 </script>
 
 <template>
@@ -12,6 +14,6 @@ const agentContext = useAgentContext()
     type="button"
     @click="agentContext?.toggleAgent()">
     <ScalarIconSparkle />
-    Ask AI
+    {{ t('agent.ask') }}
   </button>
 </template>

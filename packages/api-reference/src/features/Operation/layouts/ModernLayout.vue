@@ -44,6 +44,7 @@ import { getXKeysFromObject } from '@/features/specification-extension'
 import SpecificationExtension from '@/features/specification-extension/SpecificationExtension.vue'
 import { TestRequestButton } from '@/features/test-request-button'
 import { XBadges } from '@/features/x-badges'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 const {
   clientOptions,
@@ -86,6 +87,7 @@ const operationExtensions = computed(() => getXKeysFromObject(operation))
 
 /** Track the selected request body content type so the code sample stays in sync */
 const selectedRequestBodyContentType = ref<string | undefined>()
+const { t } = useApiReferenceI18n()
 
 /** Selected request body oneOf/anyOf variants; synced with schema dropdowns and code sample */
 const requestBodyCompositionSelection = ref<RequestBodyCompositionSelection>({})
@@ -171,7 +173,7 @@ provide(REQUEST_BODY_COMPOSITION_INDEX_SYMBOL, requestBodyCompositionSelection)
             <SpecificationExtension :value="operationExtensions" />
             <ScalarMarkdown
               :anchorPrefix="id"
-              aria-label="Operation Description"
+              :aria-label="t('operation.operationDescription')"
               role="group"
               transformType="heading"
               :value="operation.description"

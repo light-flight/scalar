@@ -2,6 +2,8 @@
 import { cva, ScalarIconButton } from '@scalar/components'
 import { ScalarIconList, ScalarIconX } from '@scalar/icons'
 
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
+
 defineProps<{
   breadcrumb: string
   isSidebarOpen: boolean
@@ -26,6 +28,8 @@ const variants = cva({
     },
   },
 })
+
+const { t } = useApiReferenceI18n()
 </script>
 <template>
   <!-- Always render the desktop sidebar slot and let CSS handle breakpoints -->
@@ -43,7 +47,9 @@ const variants = cva({
       <ScalarIconButton
         v-if="showSidebar"
         :icon="isSidebarOpen ? ScalarIconX : ScalarIconList"
-        :label="isSidebarOpen ? 'Close Menu' : 'Open Menu'"
+        :label="
+          isSidebarOpen ? t('navigation.closeMenu') : t('navigation.openMenu')
+        "
         size="md"
         @click="emit('toggleSidebar')" />
 

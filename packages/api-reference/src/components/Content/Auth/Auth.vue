@@ -14,6 +14,8 @@ import type { ServerObject } from '@scalar/workspace-store/schemas/v3.1/strict/o
 import type { WorkspaceDocument } from '@scalar/workspace-store/schemas/workspace'
 import { computed } from 'vue'
 
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
+
 const { document, environment, eventBus, options, securitySchemes, authStore } =
   defineProps<{
     options: Pick<
@@ -55,6 +57,8 @@ const selectedSecurity = computed(() =>
     options.authentication?.preferredSecurityScheme,
   ),
 )
+
+const { t } = useApiReferenceI18n()
 </script>
 <template>
   <AuthSelector
@@ -73,5 +77,5 @@ const selectedSecurity = computed(() =>
     :securitySchemes
     :selectedSecurity
     :server="selectedServer"
-    title="Authentication" />
+    :title="t('auth.title')" />
 </template>

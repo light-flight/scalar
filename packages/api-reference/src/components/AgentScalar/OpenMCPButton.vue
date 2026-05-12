@@ -9,6 +9,7 @@ import type { WorkspaceStore } from '@scalar/workspace-store/client'
 import { nextTick } from 'vue'
 
 import { uploadTempDocument } from '@/helpers/upload-temp-document'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 const props = defineProps<{
   config?: {
@@ -23,6 +24,7 @@ const props = defineProps<{
 const { copyToClipboard } = useClipboard()
 
 const { toast } = useToasts()
+const { t } = useApiReferenceI18n()
 
 const loader = useLoadingState()
 
@@ -53,7 +55,7 @@ async function generateRegisterLink() {
   const document = props.workspace.exportActiveDocument('json')
 
   if (!document) {
-    toast('Unable to export active document', 'error')
+    toast(t('agent.unableToExport'), 'error')
     await loader.invalidate()
     return
   }
@@ -68,7 +70,7 @@ async function generateRegisterLink() {
     await loader.clear()
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : 'An unknown error occurred'
+      error instanceof Error ? error.message : t('agent.unknownError')
     toast(message, 'error')
     await loader.invalidate()
   }
@@ -162,7 +164,7 @@ function openRegisterLink(documentUrl: string) {
           stroke-linecap="round"
           stroke-width="12" />
       </svg>
-      Generate MCP
+      {{ t('agent.generateMcp') }}
       <ScalarIconArrowUpRight class="mcp-nav ml-auto size-4" />
     </div>
     <!-- you do have an MCP added -->
@@ -170,7 +172,7 @@ function openRegisterLink(documentUrl: string) {
       v-else
       class="scalar-mcp-layer-link"
       @click="copyToClipboard(config?.url ?? '')">
-      Connect MCP
+      {{ t('agent.connectMcp') }}
       <svg
         class="mcp-logo ml-auto"
         fill="none"

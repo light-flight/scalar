@@ -3,8 +3,10 @@ import { ScalarIconArrowUp, ScalarIconSparkle } from '@scalar/icons'
 import { ref } from 'vue'
 
 import { useAgentContext } from '@/hooks/use-agent'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 const agentContext = useAgentContext()
+const { t } = useApiReferenceI18n()
 
 const message = ref('')
 const inputRef = ref<HTMLInputElement>()
@@ -23,13 +25,13 @@ function handleSubmit() {
     <ScalarIconSparkle
       class="size-3 shrink-0"
       weight="fill" />
-    <div class="ask-agent-scalar-input-label">Ask AI Agent</div>
+    <div class="ask-agent-scalar-input-label">{{ t('agent.askAgent') }}</div>
     <input
       ref="inputRef"
       v-model="message"
       class="ask-agent-scalar-input"
       :class="{ 'ask-agent-scalar-input-not-empty': message.length > 0 }"
-      placeholder="Ask AI Agent" />
+      :placeholder="t('agent.askAgent')" />
     <button
       class="ask-agent-scalar-send"
       type="submit">

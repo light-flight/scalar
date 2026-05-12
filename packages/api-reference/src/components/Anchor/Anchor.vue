@@ -3,6 +3,8 @@ import { ScalarButton, useBindCx } from '@scalar/components'
 import { ScalarIconHash } from '@scalar/icons'
 import { useId } from 'vue'
 
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
+
 import ScreenReader from '../ScreenReader.vue'
 
 const emit = defineEmits<{
@@ -10,6 +12,7 @@ const emit = defineEmits<{
 }>()
 
 const labelId = useId()
+const { t } = useApiReferenceI18n()
 
 const { cx } = useBindCx()
 </script>
@@ -31,7 +34,7 @@ const { cx } = useBindCx()
         <ScalarIconHash
           aria-hidden="true"
           class="size-4.5" />
-        <ScreenReader>Copy link</ScreenReader>
+        <ScreenReader>{{ t('common.copyLink') }}</ScreenReader>
       </ScalarButton>
     </span>
   </span>

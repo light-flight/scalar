@@ -5,6 +5,7 @@ import { computed, useId } from 'vue'
 
 import { SectionContainer } from '@/components/Section'
 import ShowMoreButton from '@/components/ShowMoreButton.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import TagSection from './TagSection.vue'
 
@@ -17,6 +18,7 @@ const { tag, moreThanOneTag } = defineProps<{
 }>()
 
 const headerId = useId()
+const { t } = useApiReferenceI18n()
 
 const moreThanOneDefaultTag = computed(
   () => moreThanOneTag || tag?.title !== 'default' || tag?.description !== '',
@@ -40,7 +42,7 @@ const hasChildren = computed(() => (tag?.children?.length ?? 0) > 0)
     <ShowMoreButton
       v-if="isCollapsed && moreThanOneTag && hasChildren"
       :id="tag.id"
-      :aria-label="`Show all ${tag.title} endpoints`"
+      :aria-label="t('tag.showAllEndpoints', { title: tag.title })"
       @click="
         () => eventBus?.emit('toggle:nav-item', { id: tag.id, open: true })
       " />

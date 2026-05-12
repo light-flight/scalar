@@ -10,6 +10,7 @@ import { computed } from 'vue'
 
 import type { SchemaOptions } from '@/components/Content/Schema/types'
 import ScreenReader from '@/components/ScreenReader.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import { isEmptySchemaObject } from './helpers/is-empty-schema-object'
 import { isTypeObject } from './helpers/is-type-object'
@@ -72,6 +73,8 @@ const shouldShowToggle = computed((): boolean => {
   return !noncollapsible && level > 0
 })
 
+const { t } = useApiReferenceI18n()
+
 /** Gets the description to show for the schema */
 const schemaDescription = computed(() => {
   if (hideDescription) {
@@ -130,7 +133,7 @@ const handleClick = (e: MouseEvent) => noncollapsible && e.stopPropagation()
       <div
         v-if="isEmptySchemaObject(schema)"
         class="pt-2">
-        Empty object
+        {{ t('schema.emptyObject') }}
       </div>
       <div
         class="schema-properties"
@@ -150,7 +153,7 @@ const handleClick = (e: MouseEvent) => noncollapsible && e.stopPropagation()
               class="schema-card-title-icon"
               icon="Add"
               size="sm" />
-            Show additional properties
+            {{ t('schema.showAdditionalProperties') }}
             <ScreenReader v-if="name">for {{ name }}</ScreenReader>
           </DisclosureButton>
         </div>
@@ -172,10 +175,18 @@ const handleClick = (e: MouseEvent) => noncollapsible && e.stopPropagation()
               icon="Add"
               size="sm" />
             <template v-if="open">
-              Hide {{ schema?.title ?? 'Child Attributes' }}
+              {{
+                t('schema.hideChildAttributes', {
+                  name: schema?.title ?? t('schema.childAttributes'),
+                })
+              }}
             </template>
             <template v-else>
-              Show {{ schema?.title ?? 'Child Attributes' }}
+              {{
+                t('schema.showChildAttributes', {
+                  name: schema?.title ?? t('schema.childAttributes'),
+                })
+              }}
             </template>
             <ScreenReader v-if="name">for {{ name }}</ScreenReader>
           </template>

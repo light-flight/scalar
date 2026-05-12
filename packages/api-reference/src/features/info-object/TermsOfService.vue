@@ -2,9 +2,13 @@
 import { ScalarIconScroll } from '@scalar/icons'
 import type { InfoObject } from '@scalar/workspace-store/schemas/v3.1/strict/openapi-document'
 
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
+
 defineProps<{
   value?: InfoObject['termsOfService']
 }>()
+
+const { t } = useApiReferenceI18n()
 </script>
 
 <template>
@@ -19,7 +23,7 @@ defineProps<{
         <ScalarIconScroll
           weight="bold"
           class="size-3 text-current" />
-        <span class="ml-1 empty:hidden">Terms of Service</span>
+        <span class="ml-1 empty:hidden">{{ t('common.termsOfService') }}</span>
       </a>
     </div>
   </template>

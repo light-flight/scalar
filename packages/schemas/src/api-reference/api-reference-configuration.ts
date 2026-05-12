@@ -67,6 +67,9 @@ export const apiReferenceConfigurationSchema = intersection([
       default: false,
       typeComment: 'Whether to show the operationId',
     }),
+    i18n: optional(record(string(), any()), {
+      typeComment: 'Override API reference UI text. OpenAPI content is not translated.',
+    }),
     darkMode: optional(boolean(), {
       typeComment: 'Whether dark mode is on or off initially (light mode)',
     }),

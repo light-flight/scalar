@@ -4,6 +4,7 @@ import { ScalarIconPlay } from '@scalar/icons'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 
 import ScreenReader from '@/components/ScreenReader.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 const {
   id,
@@ -20,6 +21,8 @@ const {
   exampleName?: string
   requestBodyCompositionSelection?: Record<string, number>
 }>()
+
+const { t } = useApiReferenceI18n()
 
 /** Route via ID and optionally with example name */
 const handleClick = () => {
@@ -45,7 +48,7 @@ const handleClick = () => {
     <ScalarIconPlay
       class="size-3"
       weight="fill" />
-    <span>Test Request</span>
+    <span>{{ t('operation.testRequest') }}</span>
     <ScreenReader>({{ method }} {{ path }})</ScreenReader>
   </button>
 </template>

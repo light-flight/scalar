@@ -13,6 +13,7 @@ import { WithBreadcrumb } from '@/components/Anchor'
 import { isTypeObject } from '@/components/Content/Schema/helpers/is-type-object'
 import type { SchemaOptions } from '@/components/Content/Schema/types'
 import { SpecificationExtension } from '@/features/specification-extension'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import { getCompositionsToRender } from './helpers/get-compositions-to-render'
 import { getEnumValues } from './helpers/get-enum-values'
@@ -68,6 +69,8 @@ const props = withDefaults(
     hideModelNames: false,
   },
 )
+
+const { t } = useApiReferenceI18n()
 
 /** Simplified composition with `null` type. */
 const optimizedValue = computed(() => optimizeValueForDisplay(props.schema))
@@ -222,7 +225,7 @@ const isDiscriminatorProperty = computed(() =>
       <template
         v-if="optimizedValue?.example !== undefined"
         #example>
-        Example:
+        {{ t('schema.example') }}:
         {{ optimizedValue.example }}
       </template>
     </SchemaPropertyHeading>

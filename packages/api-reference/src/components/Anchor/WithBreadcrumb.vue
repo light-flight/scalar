@@ -2,10 +2,14 @@
 import { ScalarIconLink } from '@scalar/icons'
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
+
 const { breadcrumb } = defineProps<{
   breadcrumb?: string[]
   eventBus: WorkspaceEventBus | null
 }>()
+
+const { t } = useApiReferenceI18n()
 </script>
 
 <template>
@@ -27,7 +31,7 @@ const { breadcrumb } = defineProps<{
           class="size-3"
           weight="bold" />
         <span class="sr-only">
-          <slot name="sr-label">Copy link to <slot /></slot>
+          <slot name="sr-label">{{ t('common.copyLinkTo') }} <slot /></slot>
         </span>
       </button>
     </div>

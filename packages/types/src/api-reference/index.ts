@@ -1,5 +1,6 @@
 export type { ApiReferenceInstance, CreateApiReference } from './html-api'
 export type { HtmlRenderingConfiguration } from './html-rendering-configuration'
+export type { ApiReferenceI18n, ApiReferenceMessages } from './i18n'
 export type {
   AnyApiReferenceConfiguration,
   ApiClientConfiguration,

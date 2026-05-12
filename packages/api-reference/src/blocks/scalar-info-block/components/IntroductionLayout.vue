@@ -16,6 +16,7 @@ import {
   SectionHeaderTag,
 } from '@/components/Section'
 import { SpecificationExtension } from '@/features/specification-extension'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import InfoDescription from './InfoDescription.vue'
 import InfoLinks from './InfoLinks.vue'
@@ -32,6 +33,8 @@ defineProps<{
   headingSlugGenerator: (heading: Heading) => string
   eventBus: WorkspaceEventBus | null
 }>()
+
+const { t } = useApiReferenceI18n()
 </script>
 
 <template>
@@ -39,7 +42,7 @@ defineProps<{
     <!-- If the #after slot is used, we need to add a gap to the section. -->
     <Section
       :id="id"
-      aria-label="Introduction"
+      :aria-label="t('introduction.ariaLabel')"
       class="introduction-section z-1 gap-12"
       @intersecting="
         () => id && eventBus?.emit('intersecting:nav-item', { id })

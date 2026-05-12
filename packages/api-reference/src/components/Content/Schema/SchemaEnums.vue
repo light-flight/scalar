@@ -6,6 +6,8 @@ import type { SchemaObject } from '@scalar/workspace-store/schemas/v3.1/strict/o
 import { isArraySchema } from '@scalar/workspace-store/schemas/v3.1/strict/type-guards'
 import { computed, ref } from 'vue'
 
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
+
 import SchemaEnumPropertyItem from './SchemaEnumPropertyItem.vue'
 
 const { value } = defineProps<{
@@ -98,6 +100,7 @@ const formatEnumValueWithName = (enumValue: any, index: number): string => {
  * Controls whether the hidden enum values are visible.
  */
 const isExpanded = ref(false)
+const { t } = useApiReferenceI18n()
 
 const toggleExpanded = () => {
   isExpanded.value = !isExpanded.value
@@ -148,7 +151,7 @@ const toggleExpanded = () => {
           <ScalarIconPlus
             :class="{ 'rotate-45': isExpanded }"
             weight="bold" />
-          {{ isExpanded ? 'Hide values' : 'Show all values' }}
+          {{ isExpanded ? t('schema.hideValues') : t('schema.showAllValues') }}
         </ScalarButton>
       </li>
     </ul>

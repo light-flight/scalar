@@ -101,6 +101,7 @@ import {
 } from '@/helpers/normalize-configurations'
 import { safeDeepClone } from '@/helpers/safe-deep-clone'
 import { AGENT_CONTEXT_SYMBOL, useAgent } from '@/hooks/use-agent'
+import { provideApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 import { useIntersection } from '@/hooks/use-intersection'
 import { createPluginManager, PLUGIN_MANAGER_SYMBOL } from '@/plugins'
 import { persistencePlugin } from '@/plugins/persistance-plugin'
@@ -239,6 +240,8 @@ const mergedConfig = computed<ApiReferenceConfiguration>(() => ({
   // Any overrides from the localhost toolbar
   ...configurationOverrides.value,
 }))
+
+const { t } = provideApiReferenceI18n(computed(() => mergedConfig.value.i18n))
 
 /** Convenience break out var to determine which routing mode we are using */
 const basePath = computed(() => mergedConfig.value.pathRouting?.basePath)
@@ -414,6 +417,41 @@ const sidebarItems = computed<TraversedEntry[]>(() => {
 
   return docItems
 })
+
+const localizeSidebarItem = (item: TraversedEntry): TraversedEntry => {
+  const children =
+    'children' in item && item.children
+      ? { children: item.children.map(localizeSidebarItem) }
+      : {}
+
+  if (item.type === 'text' && item.title === 'Introduction') {
+    return { ...item, ...children, title: t('navigation.overview') }
+  }
+
+  if (item.type === 'models') {
+    return {
+      ...item,
+      ...children,
+      name: t('navigation.models'),
+      title: t('navigation.models'),
+    }
+  }
+
+  if (item.type === 'tag' && item.isWebhooks && item.title === 'Webhooks') {
+    return {
+      ...item,
+      ...children,
+      name: t('navigation.webhooks'),
+      title: t('navigation.webhooks'),
+    }
+  }
+
+  return { ...item, ...children }
+}
+
+const localizedSidebarItems = computed<TraversedEntry[]>(() =>
+  sidebarItems.value.map(localizeSidebarItem),
+)
 
 /** Find the sidebar entry that represents the introduction section */
 const infoSectionId = computed(
@@ -1063,12 +1101,17 @@ const showMCPButton = computed(() => {
         <template #sidebar="{ sidebarClasses }">
           <ScalarSidebar
             v-if="mergedConfig.showSidebar && mergedConfig.layout === 'modern'"
-            :aria-label="`Sidebar for ${workspaceStore.workspace.activeDocument?.info?.title}`"
+            :aria-label="
+              t('navigation.sidebar', {
+                title:
+                  workspaceStore.workspace.activeDocument?.info?.title ?? '',
+              })
+            "
             class="t-doc__sidebar"
             :class="sidebarClasses"
             :isExpanded="sidebarState.isExpanded"
             :isSelected="sidebarState.isSelected"
-            :items="sidebarItems"
+            :items="localizedSidebarItems"
             layout="reference"
             :options="mergedConfig"
             role="navigation"
@@ -1141,7 +1184,11 @@ const showMCPButton = computed(() => {
 
       <!-- Primary Content -->
       <main
-        :aria-label="`Open API Documentation for ${workspaceStore.workspace.activeDocument?.info?.title}`"
+        :aria-label="
+          t('navigation.documentation', {
+            title: workspaceStore.workspace.activeDocument?.info?.title ?? '',
+          })
+        "
         class="references-rendered"
         :inert="agent.showAgent.value">
         <Content
@@ -1156,7 +1203,7 @@ const showMCPButton = computed(() => {
             ((heading) => `${activeSlug}/description/${heading.slug}`)
           "
           :infoSectionId
-          :items="sidebarItems"
+          :items="localizedSidebarItems"
           :options="mergedConfig"
           :xScalarDefaultClient="
             clientStore.workspace['x-scalar-default-client']

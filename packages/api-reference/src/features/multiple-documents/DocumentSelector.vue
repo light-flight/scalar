@@ -3,6 +3,8 @@ import { ScalarListbox } from '@scalar/components'
 import { ScalarIconCaretDown } from '@scalar/icons'
 import { computed } from 'vue'
 
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
+
 const props = defineProps<{
   options: { label: string; id: string }[]
   modelValue?: string
@@ -19,6 +21,8 @@ const formattedOptions = computed(() =>
 const selected = computed(() =>
   formattedOptions.value.find((o) => o.id === props.modelValue),
 )
+
+const { t } = useApiReferenceI18n()
 </script>
 
 <template>
@@ -35,7 +39,7 @@ const selected = computed(() =>
         class="group/dropdown-label text-c-2 hover:text-c-1 flex w-full cursor-pointer items-center gap-1 font-medium"
         type="button">
         <span class="overflow-hidden text-base text-ellipsis">
-          {{ selected?.label || 'Select API' }}
+          {{ selected?.label || t('document.selectApi') }}
         </span>
         <ScalarIconCaretDown
           class="size-3 text-current transition-transform"

@@ -3,6 +3,7 @@ import type { ApiReferenceConfiguration } from '@scalar/types/api-reference'
 import { type WorkspaceEventBus } from '@scalar/workspace-store/events'
 
 import Badge from '@/components/Badge/Badge.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 const { eventBus, documentDownloadType, documentUrl } = defineProps<{
   /** The document download type. */
@@ -15,6 +16,8 @@ const { eventBus, documentDownloadType, documentUrl } = defineProps<{
    */
   documentUrl?: string
 }>()
+
+const { t } = useApiReferenceI18n()
 
 // The id is retrieved at the layout level.
 const handleDownloadClick = (format: 'json' | 'yaml') => {
@@ -36,7 +39,7 @@ const handleDownloadClick = (format: 'json' | 'yaml') => {
       v-if="documentDownloadType === 'direct' && documentUrl"
       class="download-link download-button"
       :href="documentUrl">
-      <span> Download OpenAPI Document </span>
+      <span> {{ t('document.downloadOpenApiDocument') }} </span>
     </a>
 
     <!-- JSON  -->
@@ -45,7 +48,7 @@ const handleDownloadClick = (format: 'json' | 'yaml') => {
       class="download-button"
       type="button"
       @click.prevent="() => handleDownloadClick('json')">
-      <span> Download OpenAPI Document </span>
+      <span> {{ t('document.downloadOpenApiDocument') }} </span>
       <Badge class="extension hidden group-hover:flex">json</Badge>
     </button>
 
@@ -55,7 +58,7 @@ const handleDownloadClick = (format: 'json' | 'yaml') => {
       class="download-button"
       type="button"
       @click.prevent="() => handleDownloadClick('yaml')">
-      <span> Download OpenAPI Document </span>
+      <span> {{ t('document.downloadOpenApiDocument') }} </span>
       <Badge class="extension hidden group-hover:flex">yaml</Badge>
     </button>
   </div>

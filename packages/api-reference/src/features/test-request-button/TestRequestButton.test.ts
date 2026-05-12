@@ -1,6 +1,9 @@
 import type { WorkspaceEventBus } from '@scalar/workspace-store/events'
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { computed } from 'vue'
+
+import { API_REFERENCE_I18N_SYMBOL, createApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import TestRequestButton from './TestRequestButton.vue'
 
@@ -41,6 +44,30 @@ describe('TestRequestButton', () => {
     expect(wrapper.find('svg').exists()).toBe(true)
     expect(wrapper.text()).toContain('Test Request')
     expect(wrapper.text()).toContain('(get /test)')
+  })
+
+  it('renders translated label from i18n context', () => {
+    const wrapper = mount(TestRequestButton, {
+      global: {
+        provide: {
+          [API_REFERENCE_I18N_SYMBOL as symbol]: createApiReferenceI18n(
+            computed(() => ({
+              operation: {
+                testRequest: 'Отправить запрос',
+              },
+            })),
+          ),
+        },
+      },
+      props: {
+        id: 'test-operation-translated',
+        method: 'post',
+        path: '/users',
+        eventBus: mockEventBus,
+      },
+    })
+
+    expect(wrapper.text()).toContain('Отправить запрос')
   })
 
   it('has correct button attributes', () => {

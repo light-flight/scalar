@@ -1,5 +1,7 @@
 import type { PartialDeep } from 'type-fest'
 
+import type { ApiReferenceI18n } from './i18n'
+
 /** Some common properties used in all security schemes */
 type SecuirtySchemeCommon = {
   /* A description for security scheme. CommonMark syntax MAY be used for rich text representation. */
@@ -353,6 +355,8 @@ type ExtendedConfiguration = {
   hideSearch: boolean
   /** Whether to show the operationId */
   showOperationId: boolean
+  /** Override API reference UI text. OpenAPI content is not translated. */
+  i18n?: ApiReferenceI18n
   /** Whether dark mode is on or off initially (light mode) */
   darkMode?: boolean
   /** forceDarkModeState makes it always this state no matter what */

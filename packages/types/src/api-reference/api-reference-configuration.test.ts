@@ -61,6 +61,21 @@ describe('api-reference-configuration', () => {
       expect(apiReferenceConfigurationSchema.parse(config)).toMatchObject(config)
     })
 
+    it('passes through partial i18n overrides', () => {
+      const config = {
+        i18n: {
+          search: {
+            label: 'Поиск',
+          },
+          operation: {
+            testRequest: 'Отправить запрос',
+          },
+        },
+      }
+
+      expect(apiReferenceConfigurationSchema.parse(config).i18n).toStrictEqual(config.i18n)
+    })
+
     it('validates hiddenClients true', () => {
       const config = { hiddenClients: true }
 

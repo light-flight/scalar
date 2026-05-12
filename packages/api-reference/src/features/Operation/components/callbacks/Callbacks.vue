@@ -11,6 +11,7 @@ import type {
 import { computed } from 'vue'
 
 import type { OperationProps } from '@/features/Operation/Operation.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import Callback from './Callback.vue'
 
@@ -23,6 +24,7 @@ const { path, callbacks, options } = defineProps<{
     'hideModels' | 'orderRequiredPropertiesFirst' | 'orderSchemaPropertiesBy'
   >
 }>()
+const { t } = useApiReferenceI18n()
 
 type CallbackType = {
   name: string
@@ -65,11 +67,11 @@ const flattenedCallbacks = computed<CallbackType[]>(() => {
 
 <template>
   <div
-    aria-label="Callbacks"
+    :aria-label="t('callbacks.label')"
     class="callbacks-list gap-3"
     role="group">
     <div class="callbacks-title text-c-1 my-3 text-lg font-medium">
-      Callbacks
+      {{ t('callbacks.label') }}
     </div>
     <Callback
       v-for="{ callback, method, name, url } in flattenedCallbacks"

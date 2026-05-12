@@ -13,6 +13,7 @@ import {
   sortPropertyNames,
 } from '@/components/Content/Schema/helpers/sort-property-names'
 import LinkButton from '@/components/Content/Schema/LinkButton.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import ContentTypeSelect from './ContentTypeSelect.vue'
 
@@ -39,6 +40,7 @@ const availableContentTypes = computed(() =>
 const selectedContentType = defineModel<string>('selectedContentType', {
   default: 'application/json',
 })
+const { t } = useApiReferenceI18n()
 
 if (requestBody?.content) {
   if (availableContentTypes.value[0]) {
@@ -124,7 +126,7 @@ const shouldRenderRequestBody = computed(
 <template>
   <div
     v-if="requestBody && shouldRenderRequestBody"
-    aria-label="Request Body"
+    :aria-label="t('operation.requestBody')"
     class="request-body"
     role="group">
     <div class="request-body-header">
@@ -151,7 +153,7 @@ const shouldRenderRequestBody = computed(
         <div
           v-if="requestBody.required"
           class="request-body-required">
-          required
+          {{ t('auth.required') }}
         </div>
         <ContentTypeSelect
           v-model="selectedContentType"
@@ -173,7 +175,7 @@ const shouldRenderRequestBody = computed(
         compact
         :compositionPath="['requestBody']"
         :eventBus="eventBus"
-        name="Request Body"
+        :name="t('operation.requestBody')"
         noncollapsible
         :options="{
           hideReadOnly: true,
@@ -190,7 +192,7 @@ const shouldRenderRequestBody = computed(
         :compositionPath="['requestBody']"
         :eventBus="eventBus"
         hideDescription
-        name="Request Body"
+        :name="t('operation.requestBody')"
         :options="{
           hideReadOnly: true,
           orderRequiredPropertiesFirst: options.orderRequiredPropertiesFirst,
@@ -210,7 +212,7 @@ const shouldRenderRequestBody = computed(
         :compositionPath="['requestBody']"
         :eventBus="eventBus"
         :hideReadOnly="true"
-        name="Request Body"
+        :name="t('operation.requestBody')"
         noncollapsible
         :options="{
           hideReadOnly: true,

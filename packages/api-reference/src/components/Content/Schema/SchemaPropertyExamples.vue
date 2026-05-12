@@ -5,6 +5,7 @@ import { useClipboard } from '@scalar/use-hooks/useClipboard'
 import { computed } from 'vue'
 
 import LinkButton from '@/components/Content/Schema/LinkButton.vue'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import { formatExample } from './helpers/format-example'
 
@@ -14,6 +15,7 @@ const { examples, example } = defineProps<{
 }>()
 
 const { copyToClipboard } = useClipboard()
+const { t } = useApiReferenceI18n()
 
 const hasSingleExample = computed(() => isDefined(example))
 
@@ -30,14 +32,18 @@ const hasMultipleExamples = computed(
 )
 
 const multipleExamplesLabel = computed(() =>
-  Object.keys(normalizedExamples.value).length === 1 ? 'Example' : 'Examples',
+  Object.keys(normalizedExamples.value).length === 1
+    ? t('schema.example')
+    : t('schema.examples'),
 )
 </script>
 <template>
   <!-- single example (deprecated) -->
   <template v-if="hasSingleExample">
     <div class="property-example">
-      <LinkButton class="decoration-dotted">Example</LinkButton>
+      <LinkButton class="decoration-dotted">
+        {{ t('schema.example') }}
+      </LinkButton>
       <div class="property-example-value-list">
         <button
           class="property-example-value group"

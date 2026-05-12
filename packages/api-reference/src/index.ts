@@ -1,6 +1,10 @@
 import type { AnyApiReferenceConfiguration } from '@scalar/types/api-reference'
 
-export type { ApiReferenceConfiguration } from '@scalar/types/api-reference'
+export type {
+  ApiReferenceConfiguration,
+  ApiReferenceI18n,
+  ApiReferenceMessages,
+} from '@scalar/types/api-reference'
 
 export { default as ApiReference } from '@/components/ApiReference.vue'
 export { default as GettingStarted } from '@/components/GettingStarted.vue'

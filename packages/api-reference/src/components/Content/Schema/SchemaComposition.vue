@@ -15,6 +15,7 @@ import {
   REQUEST_BODY_COMPOSITION_INDEX_SYMBOL,
   type RequestBodyCompositionSelection,
 } from '@/features/Operation/request-body-composition-index'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import { getSchemaType } from './helpers/get-schema-type'
 import { mergeAllOfSchemas } from './helpers/merge-all-of-schemas'
@@ -57,6 +58,8 @@ const props = withDefaults(
   },
 )
 
+const { t } = useApiReferenceI18n()
+
 /** The current composition */
 const composition = computed(() =>
   [props.schema[props.composition]]
@@ -75,7 +78,7 @@ const listboxOptions = computed((): ScalarListboxOption[] =>
     const resolved = resolve.schema(schema.original!)
     const label =
       (getModelNameFromSchema(resolved)?.label ?? getSchemaType(resolved)) ||
-      'Schema'
+      t('schema.schema')
     return { id: String(index), label }
   }),
 )
@@ -204,12 +207,12 @@ if (
             :class="{
               'line-through': selectedComposition?.deprecated,
             }">
-            {{ selectedOption?.label || 'Schema' }}
+            {{ selectedOption?.label || t('schema.schema') }}
           </span>
           <div
             v-if="selectedComposition?.deprecated"
             class="text-red">
-            deprecated
+            {{ t('schema.deprecated') }}
           </div>
           <ScalarIconCaretDown />
         </button>
@@ -222,7 +225,7 @@ if (
           class="bg-b-1 hover:bg-b-2 text-c-1 flex w-full items-center justify-center gap-2 rounded-b-lg border border-t-0 px-2 py-2 text-sm font-medium transition-colors"
           type="button"
           @click="showNestedSchema = true">
-          Show Schema Details
+          {{ t('schema.showSchemaDetails') }}
           <ScalarIconCaretDown class="h-3 w-3" />
         </button>
 

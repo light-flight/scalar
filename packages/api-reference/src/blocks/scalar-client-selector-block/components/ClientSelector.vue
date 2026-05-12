@@ -14,6 +14,7 @@ import {
   getFeaturedClients,
   isFeaturedClient,
 } from '@/blocks/scalar-client-selector-block/helpers/featured-clients'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 import ClientDropdown from './ClientDropdown.vue'
 
@@ -35,6 +36,7 @@ const {
 
 const headingId = useId()
 const morePanel = useId()
+const { t } = useApiReferenceI18n()
 
 /** Grab the option for the currently selected Http Client */
 const selectedClientOption = computed(
@@ -108,7 +110,7 @@ defineExpose({
       <div
         :id="headingId"
         class="client-libraries-heading">
-        Client Libraries
+        {{ t('client.heading') }}
       </div>
 
       <!-- Tabs -->

@@ -5,18 +5,25 @@ import { computed } from 'vue'
 
 import SecurityRequirementBadgeScheme from '@/features/Operation/components/SecurityRequirementBadgeScheme.vue'
 import type { RequiredSecurity } from '@/features/Operation/helpers/get-required-security'
+import { useApiReferenceI18n } from '@/hooks/use-api-reference-i18n'
 
 const { requiredSecurity, hideLabel = false } = defineProps<{
   requiredSecurity: RequiredSecurity
   hideLabel?: boolean
 }>()
 
+const { t } = useApiReferenceI18n()
+
 const label = computed(() =>
-  requiredSecurity.state === 'required' ? 'Auth Required' : 'Auth Optional',
+  requiredSecurity.state === 'required'
+    ? t('auth.authRequired')
+    : t('auth.authOptional'),
 )
 
 const verb = computed(() =>
-  requiredSecurity.state === 'required' ? 'Requires' : 'Accepts',
+  requiredSecurity.state === 'required'
+    ? t('auth.requires')
+    : t('auth.accepts'),
 )
 
 /** Single group, single scheme — shown inline in the header. */
@@ -72,9 +79,11 @@ const isOrAlternatives = computed(
               class="contents"
               :scheme="requiredSecurity.requirements[0]!.schemes[0]!" />
           </template>
-          <template v-else-if="isOrAlternatives">one of:</template>
-          <template v-else-if="isAndGroup">all of:</template>
-          <template v-else>authentication</template>
+          <template v-else-if="isOrAlternatives">{{
+            t('auth.oneOf')
+          }}</template>
+          <template v-else-if="isAndGroup">{{ t('auth.allOf') }}</template>
+          <template v-else>{{ t('auth.authentication') }}</template>
         </div>
 
         <!-- Multiple OR alternatives -->
